@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ипотечный калькулятор — Казахстан 2026</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --card-hover: #222633;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --green: #00b894;
+    --green-light: #55efc4;
+    --red: #e17055;
+    --yellow: #fdcb6e;
+    --text: #dfe6e9;
+    --text-dim: #636e72;
+    --border: #2d3436;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-light), var(--green-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--border);
+  }
+
+  .card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--accent-light);
+  }
+
+  /* Program selector */
+  .programs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 500px) {
+    .programs-grid { grid-template-columns: 1fr; }
+  }
+
+  .program-btn {
+    background: var(--bg);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+
+  .program-btn:hover {
+    background: var(--card-hover);
+    border-color: var(--border);
+  }
+
+  .program-btn.active {
+    border-color: var(--accent);
+    background: rgba(108, 92, 231, 0.1);
+  }
+
+  .program-btn .p-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .program-btn .p-rate {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .program-btn .p-detail {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .program-btn.commercial .p-rate { color: var(--red); }
+
+  /* Sliders */
+  .slider-group {
+    margin-bottom: 22px;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+
+  .slider-label span {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .slider-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .slider-value small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-dim);
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--card);
+    box-shadow: 0 0 0 2px var(--accent);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--card);
+    box-shadow: 0 0 0 2px var(--accent);
+    cursor: pointer;
+  }
+
+  .slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  /* Region selector */
+  .region-select {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 22px;
+    outline: none;
+  }
+
+  .region-select:focus {
+    border-color: var(--accent);
+  }
+
+  /* Results */
+  .result-main {
+    text-align: center;
+    padding: 24px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .result-main .label {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .result-main .amount {
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-light), var(--green-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .result-main .amount-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .result-item {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .result-item .ri-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .result-item .ri-value {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .result-item .ri-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .overpay { color: var(--red); }
+  .rate-color { color: var(--yellow); }
+  .green-val { color: var(--green); }
+
+  /* Chart */
+  .chart-container {
+    margin-top: 20px;
+  }
+
+  .chart-bar-group {
+    margin-bottom: 6px;
+  }
+
+  .chart-bar-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+  }
+
+  .chart-bar-track {
+    height: 20px;
+    border-radius: 4px;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .chart-bar-principal {
+    background: var(--accent);
+    height: 100%;
+    transition: width 0.4s;
+  }
+
+  .chart-bar-interest {
+    background: var(--red);
+    height: 100%;
+    transition: width 0.4s;
+  }
+
+  .chart-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .chart-legend span::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  .chart-legend .leg-principal::before { background: var(--accent); }
+  .chart-legend .leg-interest::before { background: var(--red); }
+
+  /* Schedule table */
+  .schedule-toggle {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 16px;
+    transition: background 0.2s;
+  }
+
+  .schedule-toggle:hover { background: #5a4bd1; }
+
+  .schedule-wrap {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .schedule-wrap.open {
+    max-height: 600px;
+    overflow-y: auto;
+    margin-top: 16px;
+  }
+
+  .schedule-wrap::-webkit-scrollbar { width: 6px; }
+  .schedule-wrap::-webkit-scrollbar-track { background: var(--bg); border-radius: 3px; }
+  .schedule-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    padding: 8px 6px;
+    text-align: right;
+    font-weight: 600;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th:first-child { text-align: left; }
+
+  tbody td {
+    padding: 6px;
+    text-align: right;
+    border-bottom: 1px solid rgba(45, 52, 54, 0.4);
+  }
+
+  tbody td:first-child { text-align: left; color: var(--text-dim); }
+
+  tbody tr:hover { background: rgba(108, 92, 231, 0.05); }
+
+  /* Eligibility note */
+  .eligibility {
+    margin-top: 20px;
+    padding: 14px;
+    background: rgba(108, 92, 231, 0.08);
+    border-radius: 12px;
+    border-left: 3px solid var(--accent);
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .eligibility strong { color: var(--text); }
+
+  /* Comparison section */
+  .full-width {
+    grid-column: 1 / -1;
+  }
+
+  .comparison-table {
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse;
+  }
+
+  .comparison-table th {
+    background: var(--bg);
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .comparison-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(45, 52, 54, 0.4);
+    vertical-align: top;
+  }
+
+  .comparison-table tr:hover { background: rgba(108, 92, 231, 0.04); }
+  .comparison-table .highlight { color: var(--green); font-weight: 600; }
+
+  /* Income requirement */
+  .income-box {
+    margin-top: 16px;
+    padding: 14px;
+    background: rgba(0, 184, 148, 0.08);
+    border-radius: 12px;
+    border-left: 3px solid var(--green);
+  }
+
+  .income-box .ib-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .income-box .ib-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .income-box .ib-note {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* Tabs */
+  .tab-row {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 4px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: white;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Ипотечный калькулятор Казахстан</h1>
+    <p>Актуальные программы и ставки — 2026</p>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT: Inputs -->
+    <div>
+      <div class="card">
+        <h2>Выберите программу</h2>
+        <div class="programs-grid" id="programGrid"></div>
+
+        <label class="slider-label" style="margin-bottom:8px">
+          <span>Регион</span>
+        </label>
+        <select class="region-select" id="regionSelect">
+          <option value="almaty">Алматы</option>
+          <option value="astana">Астана</option>
+          <option value="shymkent">Шымкент</option>
+          <option value="aktau">Актау</option>
+          <option value="atyrau">Атырау</option>
+          <option value="karaganda">Караганда</option>
+          <option value="other">Другие регионы</option>
+        </select>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Стоимость жилья</span>
+            <div class="slider-value" id="priceDisplay">25 000 000 ₸</div>
+          </div>
+          <input type="range" id="priceSlider" min="5000000" max="100000000" step="500000" value="25000000">
+          <div class="slider-ticks">
+            <span>5 млн</span><span>100 млн</span>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Первоначальный взнос</span>
+            <div class="slider-value" id="dpDisplay">20% <small>= 5 000 000 ₸</small></div>
+          </div>
+          <input type="range" id="dpSlider" min="10" max="70" step="1" value="20">
+          <div class="slider-ticks">
+            <span>10%</span><span>70%</span>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Срок кредита</span>
+            <div class="slider-value" id="termDisplay">20 лет</div>
+          </div>
+          <input type="range" id="termSlider" min="1" max="25" step="1" value="20">
+          <div class="slider-ticks">
+            <span>1 год</span><span>25 лет</span>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Ставка (можно настроить вручную)</span>
+            <div class="slider-value" id="rateDisplay">7%</div>
+          </div>
+          <input type="range" id="rateSlider" min="0.1" max="25" step="0.1" value="7">
+          <div class="slider-ticks">
+            <span>0.1%</span><span>25%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eligibility -->
+      <div class="card" style="margin-top:24px" id="eligibilityCard">
+        <h2>Условия программы</h2>
+        <div class="eligibility" id="eligibilityText"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Results -->
+    <div>
+      <div class="card">
+        <h2>Результаты расчёта</h2>
+
+        <div class="tab-row">
+          <button class="tab-btn active" data-tab="annuity" onclick="setPaymentType('annuity',this)">Аннуитет</button>
+          <button class="tab-btn" data-tab="diff" onclick="setPaymentType('diff',this)">Дифференцированный</button>
+        </div>
+
+        <div class="result-main">
+          <div class="label">Ежемесячный платёж</div>
+          <div class="amount" id="monthlyPayment">0 ₸</div>
+          <div class="amount-sub" id="paymentRange"></div>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-item">
+            <div class="ri-label">Сумма кредита</div>
+            <div class="ri-value green-val" id="loanAmount">0 ₸</div>
+          </div>
+          <div class="result-item">
+            <div class="ri-label">Переплата</div>
+            <div class="ri-value overpay" id="overpay">0 ₸</div>
+          </div>
+          <div class="result-item">
+            <div class="ri-label">Общая выплата</div>
+            <div class="ri-value" id="totalPay">0 ₸</div>
+          </div>
+          <div class="result-item">
+            <div class="ri-label">Эффективная ставка (ГЭСВ)</div>
+            <div class="ri-value rate-color" id="effectiveRate">0%</div>
+          </div>
+        </div>
+
+        <div class="income-box">
+          <div class="ib-label">Рекомендуемый доход семьи (платёж ≤ 50%)</div>
+          <div class="ib-value" id="reqIncome">0 ₸</div>
+          <div class="ib-note">Минимальный совокупный доход для комфортного обслуживания</div>
+        </div>
+
+        <!-- Mini chart -->
+        <div class="chart-container" id="chartArea"></div>
+        <div class="chart-legend">
+          <span class="leg-principal">Основной долг</span>
+          <span class="leg-interest">Проценты</span>
+        </div>
+
+        <!-- Schedule -->
+        <button class="schedule-toggle" onclick="toggleSchedule()">Показать график платежей</button>
+        <div class="schedule-wrap" id="scheduleWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Месяц</th>
+                <th>Платёж</th>
+                <th>Основной долг</th>
+                <th>Проценты</th>
+                <th>Остаток</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="card full-width" style="margin-top:0">
+      <h2>Сравнение программ для вашего жилья</h2>
+      <div style="overflow-x:auto">
+        <table class="comparison-table" id="comparisonTable">
+          <thead>
+            <tr>
+              <th>Программа</th>
+              <th>Ставка</th>
+              <th>Взнос</th>
+              <th>Макс. срок</th>
+              <th>Макс. сумма</th>
+              <th>Ежемес. платёж</th>
+              <th>Переплата</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const programs = [
+  {
+    id: '7-20-25',
+    name: '7-20-25',
+    rate: 7,
+    aeir: 7.2,
+    minDp: 20,
+    maxTerm: 25,
+    maxAmount: { almaty: 30e6, astana: 30e6, shymkent: 30e6, aktau: 30e6, atyrau: 30e6, karaganda: 25e6, other: 20e6 },
+    desc: 'Гос. программа, только первичное жильё. Нельзя иметь жильё последние 18 мес.',
+    eligibility: '<strong>7-20-25</strong> — ставка 7%, первоначальный взнос 20%, до 25 лет.<br>• Только первичное жильё (новостройки)<br>• Заёмщик и супруг(а) не владели жильём 18 месяцев<br>• Однократное участие<br>• Финансирование: 100 млрд ₸/год',
+    commercial: false
+  },
+  {
+    id: 'nauryz',
+    name: 'Наурыз',
+    rate: 7,
+    aeir: 7.5,
+    minDp: 10,
+    maxTerm: 19,
+    maxAmount: { almaty: 36e6, astana: 36e6, shymkent: 30e6, aktau: 30e6, atyrau: 30e6, karaganda: 30e6, other: 30e6 },
+    desc: 'Отбасы банк, 7-9%, взнос от 10%. Минимум 2 млн на депозите.',
+    eligibility: '<strong>Наурыз</strong> — Отбасы банк, ставка 7% (очередники) / 9% (остальные).<br>• Снижается до 3.5–5% после накопления 50% суммы на депозите<br>• Минимум 2 млн ₸ на депозите Отбасы банк<br>• Взнос от 10% (чистовая отделка)<br>• Подпрограмма «Наурыз Жумыскер» — для рабочих специальностей',
+    commercial: false
+  },
+  {
+    id: 'otau',
+    name: 'Отау',
+    rate: 7,
+    aeir: 7.3,
+    minDp: 20,
+    maxTerm: 19,
+    maxAmount: { almaty: 36e6, astana: 36e6, shymkent: 30e6, aktau: 30e6, atyrau: 30e6, karaganda: 30e6, other: 30e6 },
+    desc: 'Отбасы банк, приоритет до 35 лет, ремонт до 20% от суммы.',
+    eligibility: '<strong>Отау</strong> — Отбасы банк, ставка 7% или 9%.<br>• Снижается до 3.5–5% после накопления 50%<br>• Минимум 1 млн ₸ на депозите<br>• Приоритет для заёмщиков до 35 лет<br>• Можно включить расходы на ремонт (до 20% суммы кредита)',
+    commercial: false
+  },
+  {
+    id: 'baqytty',
+    name: 'Бақытты Отбасы',
+    rate: 2,
+    aeir: 2.1,
+    minDp: 10,
+    maxTerm: 20,
+    maxAmount: { almaty: 30e6, astana: 30e6, shymkent: 25e6, aktau: 25e6, atyrau: 25e6, karaganda: 25e6, other: 20e6 },
+    desc: 'Для соц. уязвимых: многодетные, инвалиды I-II гр., сироты.',
+    eligibility: '<strong>Бақытты Отбасы (2-10-20)</strong> — ставка 2%, взнос 10%, до 20 лет.<br>• Многодетные семьи (4+ детей)<br>• Дети-сироты<br>• Инвалиды I-II группы<br>• Семьи с детьми-инвалидами<br>• Обязательна очередь на жильё от государства<br>Вариант 5-10-20 со ставкой 5% для более широкого круга',
+    commercial: false
+  },
+  {
+    id: 'shanyraq',
+    name: 'Шаңырақ',
+    rate: 5,
+    aeir: 5.2,
+    minDp: 10,
+    maxTerm: 20,
+    maxAmount: { almaty: 30e6, astana: 30e6, shymkent: 25e6, aktau: 25e6, atyrau: 25e6, karaganda: 25e6, other: 20e6 },
+    desc: 'Пилотный проект 5-10-20, очередь акимата.',
+    eligibility: '<strong>Шаңырақ (5-10-20)</strong> — ставка 5%, взнос 10%, до 20 лет.<br>• Необходима очередь на жильё при акимате<br>• Доход на члена семьи ≤ 3.7× прожиточного минимума за 6 мес.<br>• Жильё только в регионе постановки на очередь',
+    commercial: false
+  },
+  {
+    id: 'nurly',
+    name: 'Нурлы Жер',
+    rate: 5,
+    aeir: 5.2,
+    minDp: 20,
+    maxTerm: 25,
+    maxAmount: { almaty: 30e6, astana: 30e6, shymkent: 25e6, aktau: 25e6, atyrau: 25e6, karaganda: 25e6, other: 20e6 },
+    desc: 'Ставка 5%, взнос 20-49%, нужен депозит Отбасы банк.',
+    eligibility: '<strong>Нурлы Жер</strong> — ставка 5%, взнос 20–49%, до 25 лет.<br>• Нужен депозит в Отбасы банк<br>• Доход на члена семьи ≤ 3.1× прожиточного минимума<br>• Нет жилья в собственности<br>• Программа 2020–2025, действующие обязательства исполняются по Концепции 2023–2029',
+    commercial: false
+  },
+  {
+    id: 'green',
+    name: 'Зелёная ипотека',
+    rate: 7,
+    aeir: 7.3,
+    minDp: 20,
+    maxTerm: 25,
+    maxAmount: { almaty: 50e6, astana: 50e6, shymkent: 50e6, aktau: 50e6, atyrau: 50e6, karaganda: 50e6, other: 50e6 },
+    desc: 'Для LEED/BREEAM сертифицированного жилья.',
+    eligibility: '<strong>Зелёная ипотека</strong> — Отбасы банк.<br>• Базовая ставка 12.5%, для очередников и инвалидов — 7%<br>• Снижается до 3.5–5% после накопления 50%<br>• До 50 млн ₸<br>• Жильё должно быть в LEED/BREEAM/ГОСТ сертифицированном ЖК<br>• Не требуется отсутствие жилья',
+    commercial: false
+  },
+  {
+    id: 'deposit-loan',
+    name: 'Жилищный заём',
+    rate: 3.5,
+    aeir: 3.6,
+    minDp: 50,
+    maxTerm: 25,
+    maxAmount: { almaty: 100e6, astana: 100e6, shymkent: 100e6, aktau: 100e6, atyrau: 100e6, karaganda: 100e6, other: 100e6 },
+    desc: 'Лучшая ставка Отбасы, нужно накопить 50% за 3+ года.',
+    eligibility: '<strong>Жилищный заём</strong> — Отбасы банк, лучшие условия.<br>• Ставка 3.5–5%<br>• Накопить 50% суммы на депозите за мин. 3 года<br>• Оценочный показатель ≥ 16 баллов<br>• До 100 млн ₸<br>• Первичное и вторичное жильё',
+    commercial: false
+  },
+  {
+    id: 'bcc',
+    name: 'BCC / BI Group',
+    rate: 0.1,
+    aeir: 18.7,
+    minDp: 20,
+    maxTerm: 25,
+    maxAmount: { almaty: 100e6, astana: 100e6, shymkent: 100e6, aktau: 100e6, atyrau: 100e6, karaganda: 100e6, other: 100e6 },
+    desc: 'Совместная с BI Group, от 0.1% промо, далее до 17.75%.',
+    eligibility: '<strong>BCC «SUPER Ипотека» с BI Group</strong><br>• Промо ставка от 0.1% на начальный период<br>• Далее до 17.75% (ГЭСВ до 18.7%)<br>• Взнос 20% (с подтверждением дохода) или 30%<br>• До 100 млн ₸, до 25 лет<br>• Только жильё от застройщика BI Group',
+    commercial: true
+  },
+  {
+    id: 'commercial',
+    name: 'Коммерческая',
+    rate: 21,
+    aeir: 22,
+    minDp: 20,
+    maxTerm: 25,
+    maxAmount: { almaty: 200e6, astana: 200e6, shymkent: 200e6, aktau: 200e6, atyrau: 200e6, karaganda: 200e6, other: 200e6 },
+    desc: 'Halyk, Forte и др. Рыночная ставка ~19-25%.',
+    eligibility: '<strong>Коммерческая ипотека</strong> — Halyk, Forte, BCC и др.<br>• Ставка 19–25% (ГЭСВ до 25%)<br>• Базовая ставка НБ РК: 18%<br>• Первичное и вторичное жильё<br>• Взнос 20–30%<br>• До 200 млн ₸ (Forte)<br>• Halyk временно приостанавливал выдачу в конце 2025<br>• С июля 2026 потолок ГЭСВ снизится до 20%',
+    commercial: true
+  }
+];
+
+let selectedProgram = programs[0];
+let paymentType = 'annuity';
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('ru-RU') + ' ₸';
+}
+
+function fmtShort(n) {
+  if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '') + ' млн';
+  return Math.round(n / 1000) + ' тыс';
+}
+
+function pluralYears(n) {
+  if (n % 10 === 1 && n % 100 !== 11) return n + ' год';
+  if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return n + ' года';
+  return n + ' лет';
+}
+
+function renderPrograms() {
+  const grid = document.getElementById('programGrid');
+  grid.innerHTML = programs.map(p => `
+    <button class="program-btn ${p.id === selectedProgram.id ? 'active' : ''} ${p.commercial ? 'commercial' : ''}"
+            onclick="selectProgram('${p.id}')">
+      <div class="p-name">${p.name}</div>
+      <div class="p-rate">${p.rate}%</div>
+      <div class="p-detail">${p.desc.substring(0, 55)}…</div>
+    </button>
+  `).join('');
+}
+
+function selectProgram(id) {
+  selectedProgram = programs.find(p => p.id === id);
+  document.getElementById('rateSlider').value = selectedProgram.rate;
+  document.getElementById('termSlider').value = Math.min(
+    parseInt(document.getElementById('termSlider').value),
+    selectedProgram.maxTerm
+  );
+  document.getElementById('termSlider').max = selectedProgram.maxTerm;
+
+  const dpSlider = document.getElementById('dpSlider');
+  if (parseInt(dpSlider.value) < selectedProgram.minDp) {
+    dpSlider.value = selectedProgram.minDp;
+  }
+  dpSlider.min = selectedProgram.minDp;
+
+  renderPrograms();
+  calculate();
+}
+
+function setPaymentType(type, btn) {
+  paymentType = type;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  calculate();
+}
+
+function calculate() {
+  const price = parseInt(document.getElementById('priceSlider').value);
+  const dpPercent = parseInt(document.getElementById('dpSlider').value);
+  const term = parseInt(document.getElementById('termSlider').value);
+  const rate = parseFloat(document.getElementById('rateSlider').value);
+  const region = document.getElementById('regionSelect').value;
+
+  const dp = price * dpPercent / 100;
+  let loan = price - dp;
+
+  // Cap by program max
+  const maxForRegion = selectedProgram.maxAmount[region] || selectedProgram.maxAmount.other;
+  const maxLoan = maxForRegion * (1 - selectedProgram.minDp / 100);
+  // We don't forcibly cap the loan, but show a warning
+  const overMax = loan > maxLoan;
+
+  const monthlyRate = rate / 100 / 12;
+  const months = term * 12;
+
+  // Update displays
+  document.getElementById('priceDisplay').textContent = fmt(price);
+  document.getElementById('dpDisplay').innerHTML = `${dpPercent}% <small>= ${fmt(dp)}</small>`;
+  document.getElementById('termDisplay').textContent = pluralYears(term);
+  document.getElementById('rateDisplay').textContent = rate + '%';
+
+  // Update slider track colors
+  updateSliderTrack('priceSlider');
+  updateSliderTrack('dpSlider');
+  updateSliderTrack('termSlider');
+  updateSliderTrack('rateSlider');
+
+  let monthlyPayment, totalPay, overpay;
+  let schedule = [];
+
+  if (paymentType === 'annuity') {
+    if (monthlyRate === 0) {
+      monthlyPayment = loan / months;
+    } else {
+      monthlyPayment = loan * (monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+    }
+    totalPay = monthlyPayment * months;
+    overpay = totalPay - loan;
+
+    let balance = loan;
+    for (let i = 1; i <= months; i++) {
+      const interest = balance * monthlyRate;
+      const principal = monthlyPayment - interest;
+      balance -= principal;
+      if (balance < 0) balance = 0;
+      schedule.push({ month: i, payment: monthlyPayment, principal, interest, balance });
+    }
+
+    document.getElementById('monthlyPayment').textContent = fmt(monthlyPayment);
+    document.getElementById('paymentRange').textContent = 'фиксированный платёж';
+  } else {
+    const principalPart = loan / months;
+    let balance = loan;
+    let total = 0;
+    let firstPay = 0, lastPay = 0;
+
+    for (let i = 1; i <= months; i++) {
+      const interest = balance * monthlyRate;
+      const payment = principalPart + interest;
+      total += payment;
+      balance -= principalPart;
+      if (balance < 0) balance = 0;
+      if (i === 1) firstPay = payment;
+      if (i === months) lastPay = payment;
+      schedule.push({ month: i, payment, principal: principalPart, interest, balance });
+    }
+
+    totalPay = total;
+    overpay = total - loan;
+    monthlyPayment = firstPay;
+    document.getElementById('monthlyPayment').textContent = fmt(firstPay);
+    document.getElementById('paymentRange').textContent = `от ${fmt(lastPay)} до ${fmt(firstPay)}`;
+  }
+
+  document.getElementById('loanAmount').textContent = fmt(loan);
+  document.getElementById('overpay').textContent = fmt(overpay);
+  document.getElementById('totalPay').textContent = fmt(totalPay);
+  document.getElementById('effectiveRate').textContent = (selectedProgram.aeir || rate) + '%';
+  document.getElementById('reqIncome').textContent = fmt(monthlyPayment * 2);
+
+  // Eligibility
+  document.getElementById('eligibilityText').innerHTML = selectedProgram.eligibility +
+    (overMax ? `<br><br><span style="color:var(--red)">⚠ Сумма кредита (${fmtShort(loan)} ₸) превышает лимит программы (${fmtShort(maxLoan)} ₸) для данного региона.</span>` : '');
+
+  // Chart — yearly breakdown
+  renderChart(schedule, term);
+
+  // Schedule — show first 24 months + yearly
+  renderSchedule(schedule);
+
+  // Comparison
+  renderComparison(price, dpPercent, term, region);
+}
+
+function updateSliderTrack(id) {
+  const s = document.getElementById(id);
+  const pct = (s.value - s.min) / (s.max - s.min) * 100;
+  s.style.background = `linear-gradient(to right, var(--accent) 0%, var(--accent) ${pct}%, var(--border) ${pct}%, var(--border) 100%)`;
+}
+
+function renderChart(schedule, years) {
+  const area = document.getElementById('chartArea');
+  const yearsToShow = Math.min(years, 10);
+  let html = '';
+
+  for (let y = 0; y < yearsToShow; y++) {
+    const yearData = schedule.slice(y * 12, (y + 1) * 12);
+    const princ = yearData.reduce((s, m) => s + m.principal, 0);
+    const inter = yearData.reduce((s, m) => s + m.interest, 0);
+    const total = princ + inter;
+    const pPct = (princ / total * 100).toFixed(1);
+    const iPct = (inter / total * 100).toFixed(1);
+
+    html += `<div class="chart-bar-group">
+      <div class="chart-bar-label">${y + 1} год — ${fmt(total)}</div>
+      <div class="chart-bar-track">
+        <div class="chart-bar-principal" style="width:${pPct}%" title="Основной долг: ${fmt(princ)}"></div>
+        <div class="chart-bar-interest" style="width:${iPct}%" title="Проценты: ${fmt(inter)}"></div>
+      </div>
+    </div>`;
+  }
+
+  if (years > 10) {
+    html += `<div style="font-size:11px;color:var(--text-dim);margin-top:4px">… показаны первые 10 из ${years} лет</div>`;
+  }
+
+  area.innerHTML = html;
+}
+
+function renderSchedule(schedule) {
+  const body = document.getElementById('scheduleBody');
+  // Show every month for first 2 years, then every 12th month
+  let rows = '';
+  for (let i = 0; i < schedule.length; i++) {
+    const m = schedule[i];
+    if (i < 24 || (i + 1) % 12 === 0) {
+      const isYear = (i + 1) % 12 === 0;
+      rows += `<tr${isYear ? ' style="font-weight:600"' : ''}>
+        <td>${m.month}</td>
+        <td>${fmt(m.payment)}</td>
+        <td>${fmt(m.principal)}</td>
+        <td>${fmt(m.interest)}</td>
+        <td>${fmt(m.balance)}</td>
+      </tr>`;
+    }
+  }
+  body.innerHTML = rows;
+}
+
+function renderComparison(price, dpPercent, term, region) {
+  const body = document.getElementById('comparisonBody');
+  let minPayment = Infinity;
+  const results = [];
+
+  programs.forEach(p => {
+    const dp = Math.max(dpPercent, p.minDp);
+    const loan = price * (1 - dp / 100);
+    const t = Math.min(term, p.maxTerm);
+    const mr = p.rate / 100 / 12;
+    const n = t * 12;
+    let mp;
+    if (mr === 0) {
+      mp = loan / n;
+    } else {
+      mp = loan * (mr * Math.pow(1 + mr, n)) / (Math.pow(1 + mr, n) - 1);
+    }
+    const total = mp * n;
+    const overpay = total - loan;
+    const max = p.maxAmount[region] || p.maxAmount.other;
+
+    results.push({ p, dp, loan, mp, overpay, t, available: loan <= max * (1 - p.minDp / 100) * 1.5 });
+    if (mp < minPayment) minPayment = mp;
+  });
+
+  body.innerHTML = results.map(r => `
+    <tr${r.p.id === selectedProgram.id ? ' style="background:rgba(108,92,231,0.08)"' : ''}>
+      <td><strong>${r.p.name}</strong></td>
+      <td class="${r.p.commercial ? 'overpay' : 'highlight'}">${r.p.rate}%</td>
+      <td>${r.dp}%</td>
+      <td>${pluralYears(r.t)}</td>
+      <td>${fmtShort(r.p.maxAmount[region] || r.p.maxAmount.other)} ₸</td>
+      <td${Math.abs(r.mp - minPayment) < 1 ? ' class="highlight"' : ''}>${fmt(r.mp)}</td>
+      <td class="overpay">${fmt(r.overpay)}</td>
+    </tr>
+  `).join('');
+}
+
+function toggleSchedule() {
+  const wrap = document.getElementById('scheduleWrap');
+  const btn = document.querySelector('.schedule-toggle');
+  if (wrap.classList.contains('open')) {
+    wrap.classList.remove('open');
+    btn.textContent = 'Показать график платежей';
+  } else {
+    wrap.classList.add('open');
+    btn.textContent = 'Скрыть график платежей';
+  }
+}
+
+// Attach listeners
+['priceSlider', 'dpSlider', 'termSlider', 'rateSlider'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calculate);
+});
+document.getElementById('regionSelect').addEventListener('change', calculate);
+
+// Init
+renderPrograms();
+calculate();
+</script>
+</body>
+</html>
